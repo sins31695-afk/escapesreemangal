@@ -264,6 +264,7 @@
                   ${EscapeStore.escapeHTML(resort.name)}
                 </button>
               </h3>
+              ${resort.roomName ? `<div style="font-size:12.5px;font-weight:500;color:var(--forest);margin:-4px 0 8px;">Room: ${EscapeStore.escapeHTML(resort.roomName)}</div>` : ''}
               <p class="resort-desc">${EscapeStore.escapeHTML(resort.description || '')}</p>
               <button type="button" class="resort-view-link" data-open-gallery="${EscapeStore.escapeHTML(resort.id)}">
                 View photos & details
@@ -574,7 +575,8 @@
         const suffix = r.available
           ? `${EscapeStore.formatBDT(r.nightlyRate)} / night`
           : 'Not Available Right Now';
-        return `<option value="${EscapeStore.escapeHTML(r.id)}" ${disabledAttr} ${r.id === booking.resortId ? 'selected' : ''}>${EscapeStore.escapeHTML(r.name)} (${EscapeStore.escapeHTML(r.area)}) — ${suffix}</option>`;
+        const roomLabel = r.roomName ? ` · ${r.roomName}` : '';
+        return `<option value="${EscapeStore.escapeHTML(r.id)}" ${disabledAttr} ${r.id === booking.resortId ? 'selected' : ''}>${EscapeStore.escapeHTML(r.name)}${EscapeStore.escapeHTML(roomLabel)} (${EscapeStore.escapeHTML(r.area)}) — ${suffix}</option>`;
       })
       .join('');
 
@@ -769,9 +771,10 @@
     const lines = [];
     lines.push(`<div class="summary-line is-subhead">Accommodation</div>`);
     if (p.resort) {
+      const roomLine = p.resort.roomName ? ` — ${p.resort.roomName}` : '';
       lines.push(`
         <div class="summary-line">
-          <span>${EscapeStore.escapeHTML(p.resort.name)} (${booking.rooms} room${booking.rooms > 1 ? 's' : ''} × ${booking.nights} night${booking.nights > 1 ? 's' : ''})</span>
+          <span>${EscapeStore.escapeHTML(p.resort.name)}${EscapeStore.escapeHTML(roomLine)} (${booking.rooms} room${booking.rooms > 1 ? 's' : ''} × ${booking.nights} night${booking.nights > 1 ? 's' : ''})</span>
           <strong>${EscapeStore.formatBDT(p.roomSubtotal)}</strong>
         </div>
       `);
@@ -848,7 +851,7 @@
       `${state.settings.brandName} — Booking Request`,
       extra.ref ? `Reference: ${extra.ref}` : null,
       '--------------------------------',
-      `Resort: ${p.resort ? p.resort.name + ' (' + p.resort.area + ')' : 'Not selected'}`,
+      `Resort: ${p.resort ? p.resort.name + (p.resort.roomName ? ' — ' + p.resort.roomName : '') + ' (' + p.resort.area + ')' : 'Not selected'}`,
       `Check-in: ${formatDisplayDate(booking.checkIn)}`,
       `Check-out: ${formatDisplayDate(checkOut)} (${booking.nights} night${booking.nights > 1 ? 's' : ''})`,
       `Rooms: ${booking.rooms} | Guests: ${booking.guests}`,
@@ -935,7 +938,7 @@
     galleryIndex = 0;
 
     $('galleryModalTitle').textContent = resort.name;
-    $('galleryArea').textContent = `${resort.area} · Up to ${Number(resort.maxGuests || 3)} guests per room`;
+    $('galleryArea').textContent = `${resort.area}${resort.roomName ? ' · ' + resort.roomName : ''} · Up to ${Number(resort.maxGuests || 3)} guests per room`;
     $('galleryTitle').textContent = resort.name;
     $('galleryPrice').textContent = EscapeStore.formatBDT(resort.nightlyRate);
     $('galleryDesc').textContent = resort.description || '';
