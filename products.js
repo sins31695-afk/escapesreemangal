@@ -452,7 +452,8 @@ const EscapeStore = {
         },
         updates: Array.isArray(parsed.updates) ? parsed.updates : base.updates,
         faqs: Array.isArray(parsed.faqs) ? parsed.faqs : base.faqs,
-        bookings: Array.isArray(parsed.bookings) ? parsed.bookings : base.bookings
+        bookings: Array.isArray(parsed.bookings) ? parsed.bookings : base.bookings,
+        updatedAt: Number(parsed.updatedAt) || 0
       };
     } catch (err) {
       console.warn('EscapeStore load failed, using defaults:', err);
@@ -462,6 +463,7 @@ const EscapeStore = {
 
   save(state) {
     try {
+      state.updatedAt = Date.now();
       localStorage.setItem(ESCAPE_STORE_KEY, JSON.stringify(state));
       return { ok: true };
     } catch (err) {
@@ -547,10 +549,18 @@ const EscapeStore = {
       if (!res.ok) return this.load();
       const remote = await res.json();
       if (!remote || typeof remote !== 'object') return this.load();
-      // Merge remote catalog/settings safely while keeping any local bookings appended
+
       const local = this.load();
+      const remoteTime = Number(remote.updatedAt) || 0;
+      const localTime = Number(local.updatedAt) || 0;
+
+      // Never overwrite newer local Admin Panel changes with a stale data.json
+      if (localTime > remoteTime) {
+        return local;
+      }
+
       const mergedBookings = Array.isArray(remote.bookings) ? remote.bookings : local.bookings;
-      const merged = { ...remote, bookings: mergedBookings };
+      const merged = { ...remote, bookings: mergedBookings, updatedAt: remoteTime };
       localStorage.setItem(ESCAPE_STORE_KEY, JSON.stringify(merged));
       return this.load();
     } catch {
