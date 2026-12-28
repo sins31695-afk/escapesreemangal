@@ -212,7 +212,7 @@
       "subtitle": "Private arrival and departure pickup from Sreemangal station or bus counter.",
       "description": "A reliable local driver meets you directly at the platform or bus stand so you never have to negotiate fares with luggage.",
       "image": "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1000&q=80",
-      "available": true,
+      "available": false,
       "options": {
         "pickup": {
           "label": "Pickup Only",
@@ -370,5 +370,6 @@
       "addonsSubtotal": 5600,
       "total": 21200
     }
-  ]
+  ],
+  "updatedAt": 1798480304239
 }
