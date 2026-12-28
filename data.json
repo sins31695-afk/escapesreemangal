@@ -25,29 +25,6 @@
   },
   "resorts": [
     {
-      "id": "lawachara-canopy-lodge",
-      "name": "Lawachara Canopy Lodge",
-      "area": "Lawachara Road",
-      "nightlyRate": 7800,
-      "maxGuests": 3,
-      "available": true,
-      "featured": true,
-      "image": "https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1000&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1100&q=80",
-        "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1100&q=80",
-        "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1100&q=80",
-        "assets/hero-tea-garden.jpg"
-      ],
-      "amenities": [
-        "Breakfast Included",
-        "Forest Deck",
-        "AC Rooms",
-        "Private Veranda"
-      ],
-      "description": "Low-impact forest villas minutes from the Lawachara rainforest entrance."
-    },
-    {
       "id": "balishira-garden-retreat",
       "name": "Balishira Garden Retreat",
       "area": "Balishira",
@@ -348,5 +325,5 @@
       "total": 21200
     }
   ],
-  "updatedAt": 1798480384518
+  "updatedAt": 1798480392484
 }
