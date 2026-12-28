@@ -44,6 +44,7 @@ const DEFAULT_SITE_DATA = {
     {
       id: 'tea-mist-sanctuary',
       name: 'Tea Mist Sanctuary',
+      roomName: 'Deluxe Timber Cottage',
       area: 'Radhanagar',
       nightlyRate: 6500,
       maxGuests: 3,
@@ -62,6 +63,7 @@ const DEFAULT_SITE_DATA = {
     {
       id: 'lawachara-canopy-lodge',
       name: 'Lawachara Canopy Lodge',
+      roomName: 'Canopy Forest Villa',
       area: 'Lawachara Road',
       nightlyRate: 7800,
       maxGuests: 3,
@@ -80,6 +82,7 @@ const DEFAULT_SITE_DATA = {
     {
       id: 'balishira-garden-retreat',
       name: 'Balishira Garden Retreat',
+      roomName: 'Garden Deluxe Room',
       area: 'Balishira',
       nightlyRate: 5200,
       maxGuests: 3,
@@ -97,6 +100,7 @@ const DEFAULT_SITE_DATA = {
     {
       id: 'surma-veranda-bungalow',
       name: 'Surma Veranda Bungalow',
+      roomName: 'Heritage Pool Bungalow',
       area: 'Kalighat',
       nightlyRate: 9200,
       maxGuests: 4,
@@ -115,6 +119,7 @@ const DEFAULT_SITE_DATA = {
     {
       id: 'dolubari-bamboo-hideaway',
       name: 'Dolubari Bamboo Hideaway',
+      roomName: 'Couple Bamboo Suite',
       area: 'Dolubari',
       nightlyRate: 4600,
       maxGuests: 2,
@@ -132,6 +137,7 @@ const DEFAULT_SITE_DATA = {
     {
       id: 'madhabpur-ridge-residency',
       name: 'Madhabpur Ridge Residency',
+      roomName: 'Ridge View Room',
       area: 'Kamalganj Road',
       nightlyRate: 6900,
       maxGuests: 3,
@@ -149,6 +155,7 @@ const DEFAULT_SITE_DATA = {
     {
       id: 'rainforest-courtyard-inn',
       name: 'Rainforest Courtyard Inn',
+      roomName: 'Standard AC Room',
       area: 'Bhanugach Road',
       nightlyRate: 3900,
       maxGuests: 3,
@@ -166,6 +173,7 @@ const DEFAULT_SITE_DATA = {
     {
       id: 'noakhali-tea-house',
       name: 'Grand Leaf Estate Villas',
+      roomName: 'Private Pool Villa',
       area: 'Sreemangal Outskirts',
       nightlyRate: 11500,
       maxGuests: 4,
