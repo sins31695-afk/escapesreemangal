@@ -25,29 +25,6 @@
   },
   "resorts": [
     {
-      "id": "tea-mist-sanctuary",
-      "name": "78",
-      "area": "Radhanagar",
-      "nightlyRate": 6500,
-      "maxGuests": 3,
-      "available": true,
-      "featured": true,
-      "image": "assets/resort-forest-villa.jpg",
-      "gallery": [
-        "assets/resort-forest-villa.jpg",
-        "assets/hero-tea-garden.jpg",
-        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1100&q=80",
-        "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1100&q=80"
-      ],
-      "amenities": [
-        "Breakfast Included",
-        "Tea Garden View",
-        "Wi-Fi",
-        "Quiet Lawn"
-      ],
-      "description": "Timber cottages set along a quiet hillside bordering mature tea estates."
-    },
-    {
       "id": "lawachara-canopy-lodge",
       "name": "Lawachara Canopy Lodge",
       "area": "Lawachara Road",
@@ -371,5 +348,5 @@
       "total": 21200
     }
   ],
-  "updatedAt": 1798480376830
+  "updatedAt": 1798480384518
 }
