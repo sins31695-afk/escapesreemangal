@@ -26,7 +26,7 @@
   "resorts": [
     {
       "id": "tea-mist-sanctuary",
-      "name": "Tea Mist Sanctuary",
+      "name": "78",
       "area": "Radhanagar",
       "nightlyRate": 6500,
       "maxGuests": 3,
@@ -371,5 +371,5 @@
       "total": 21200
     }
   ],
-  "updatedAt": 1798480316195
+  "updatedAt": 1798480376830
 }
