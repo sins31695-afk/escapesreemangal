@@ -434,7 +434,11 @@
             <div class="form-grid form-grid-2">
               <div class="field">
                 <label for="resortNameInput">Resort Name</label>
-                <input id="resortNameInput" class="input" required />
+                <input id="resortNameInput" class="input" placeholder="e.g., Tea Mist Sanctuary" required />
+              </div>
+              <div class="field">
+                <label for="resortRoomNameInput">Room Name / Category</label>
+                <input id="resortRoomNameInput" class="input" placeholder="e.g., Deluxe Couple Cottage" />
               </div>
               <div class="field">
                 <label for="resortAreaInput">Area / Location</label>
@@ -442,11 +446,11 @@
               </div>
               <div class="field">
                 <label for="resortRateInput">Nightly Rate (BDT)</label>
-                <input id="resortRateInput" class="input" type="number" min="0" step="100" required />
+                <input id="resortRateInput" class="input" type="number" min="0" step="1" placeholder="Enter any amount, e.g. 6550" required />
               </div>
               <div class="field">
                 <label for="resortMaxGuestsInput">Max Guests / Room</label>
-                <input id="resortMaxGuestsInput" class="input" type="number" min="1" max="12" value="3" />
+                <input id="resortMaxGuestsInput" class="input" type="number" min="1" max="20" value="3" />
               </div>
               <div class="field" style="grid-column: 1 / -1;">
                 <label for="resortAmenitiesInput">Amenities (comma-separated)</label>
