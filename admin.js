@@ -475,6 +475,7 @@
               <div class="admin-item-top">
                 <div>
                   <h3 style="font-size:16px;font-weight:600;">${EscapeStore.escapeHTML(r.name)}</h3>
+                  ${r.roomName ? `<div style="font-size:12.5px;font-weight:500;color:var(--forest);">${EscapeStore.escapeHTML(r.roomName)}</div>` : ''}
                   <div style="font-size:12.5px;color:var(--ink-muted)">${EscapeStore.escapeHTML(r.area)} · ${EscapeStore.formatBDT(r.nightlyRate)} / night</div>
                 </div>
                 <span class="pill ${r.available ? 'pill-success' : 'pill-danger'}">
@@ -536,6 +537,7 @@
     $('resortModalTitle').textContent = resort ? 'Edit Resort' : 'Add New Resort';
     $('resortIdInput').value = resort ? resort.id : '';
     $('resortNameInput').value = resort ? resort.name : '';
+    if ($('resortRoomNameInput')) $('resortRoomNameInput').value = resort ? resort.roomName || '' : '';
     $('resortAreaInput').value = resort ? resort.area : '';
     $('resortRateInput').value = resort ? resort.nightlyRate : 5500;
     $('resortMaxGuestsInput').value = resort ? resort.maxGuests || 3 : 3;
@@ -1075,8 +1077,9 @@
             '-' +
             Math.floor(Math.random() * 999),
         name: $('resortNameInput').value.trim(),
+        roomName: $('resortRoomNameInput') ? $('resortRoomNameInput').value.trim() : '',
         area: $('resortAreaInput').value.trim(),
-        nightlyRate: Number($('resortRateInput').value) || 0,
+        nightlyRate: Math.max(0, Number($('resortRateInput').value) || 0),
         maxGuests: Number($('resortMaxGuestsInput').value) || 3,
         amenities,
         description: $('resortDescInput').value.trim(),
