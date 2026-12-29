@@ -277,53 +277,6 @@
       "answer": "Yes. Add any dietary notes or preferred viewpoints inside the booking request form. Because every jeep is private, stops and pacing can be adjusted with your driver and guide on the day."
     }
   ],
-  "bookings": [
-    {
-      "ref": "ESC-1042",
-      "createdAt": "2026-12-26T14:20:00+06:00",
-      "status": "Cancelled",
-      "guestName": "Rafiqul Islam",
-      "phone": "+8801711223344",
-      "arrivalDetails": "Kalni Express, arrives 10:15 AM",
-      "notes": "Vegetarian option preferred for 1 guest during Manipuri dining.",
-      "resortId": "tea-mist-sanctuary",
-      "resortName": "Tea Mist Sanctuary",
-      "checkIn": "2026-12-30",
-      "nights": 2,
-      "rooms": 1,
-      "guests": 2,
-      "transfer": "Both",
-      "jeep": "Full-Day",
-      "guide": true,
-      "manipuriFood": true,
-      "manipuriShop": true,
-      "roomSubtotal": 13000,
-      "addonsSubtotal": 7900,
-      "total": 20900
-    },
-    {
-      "ref": "ESC-1043",
-      "createdAt": "2026-12-27T09:45:00+06:00",
-      "status": "Cancelled",
-      "guestName": "Nusrat Jahan",
-      "phone": "+8801819556677",
-      "arrivalDetails": "Hanif AC Bus from Dhaka, arrives 06:30 AM",
-      "notes": "Would love early check-in if possible.",
-      "resortId": "lawachara-canopy-lodge",
-      "resortName": "Lawachara Canopy Lodge",
-      "checkIn": "2027-01-03",
-      "nights": 1,
-      "rooms": 2,
-      "guests": 4,
-      "transfer": "Pickup Only",
-      "jeep": "Half-Day",
-      "guide": false,
-      "manipuriFood": true,
-      "manipuriShop": true,
-      "roomSubtotal": 15600,
-      "addonsSubtotal": 5600,
-      "total": 21200
-    }
-  ],
-  "updatedAt": 1798528320041
+  "bookings": [],
+  "updatedAt": 1798528334499
 }
