@@ -202,7 +202,7 @@
         "fullDay": {
           "label": "Full-Day Jeep Tour (8–9 hrs)",
           "price": 4500,
-          "available": false,
+          "available": true,
           "note": "Covers tea gardens, Lawachara, Madhabpur Lake, and Hum Hum or Baiyya Beel route."
         }
       }
@@ -213,7 +213,7 @@
       "subtitle": "Experienced Sreemangal host accompanying your jeep tour.",
       "description": "Local storytelling, rainforest trail navigation, best photography timing, and seamless coordination across every stop.",
       "price": 1200,
-      "available": false,
+      "available": true,
       "requiresJeep": true
     },
     "manipuriFood": {
@@ -223,7 +223,7 @@
       "description": "Freshly prepared local dishes served in a calm village setting—seasonal herbs, aromatic rice, curries, and traditional chutneys.",
       "image": "assets/experience-manipuri-food.jpg",
       "pricePerGuest": 550,
-      "available": false
+      "available": true
     },
     "manipuriShop": {
       "id": "manipuriShop",
@@ -231,7 +231,7 @@
       "subtitle": "Complimentary cultural stop included during your jeep tour.",
       "description": "Visit authentic handloom weavers to explore traditional Manipuri sarees, shawls, and locally crafted textiles with no obligation to buy.",
       "price": 0,
-      "available": false,
+      "available": true,
       "complimentary": true
     }
   },
@@ -325,5 +325,5 @@
       "total": 21200
     }
   ],
-  "updatedAt": 1798529021271
+  "updatedAt": 1798529024152
 }
