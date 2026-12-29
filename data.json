@@ -281,7 +281,7 @@
     {
       "ref": "ESC-1042",
       "createdAt": "2026-12-26T14:20:00+06:00",
-      "status": "Confirmed",
+      "status": "Cancelled",
       "guestName": "Rafiqul Islam",
       "phone": "+8801711223344",
       "arrivalDetails": "Kalni Express, arrives 10:15 AM",
@@ -325,5 +325,5 @@
       "total": 21200
     }
   ],
-  "updatedAt": 1798482089096
+  "updatedAt": 1798528315954
 }
