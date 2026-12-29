@@ -102,25 +102,27 @@
     },
     {
       "id": "madhabpur-ridge-residency",
-      "name": "Madhabpur Ridge Residency",
-      "area": "Kamalganj Road",
-      "nightlyRate": 6900,
-      "maxGuests": 3,
+      "name": "Bonsaie Eco Village",
+      "area": "Jerin Road, Dilbornagar Bridge, Sreemangal",
+      "nightlyRate": 5775,
+      "maxGuests": 2,
       "available": true,
       "featured": false,
       "image": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80",
       "gallery": [
+        "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80",
         "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1100&q=80",
         "https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1100&q=80",
         "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1100&q=80"
       ],
       "amenities": [
-        "Hill View",
-        "AC Rooms",
-        "Restaurant",
-        "Early Check-in Support"
+        "Air Conditioning",
+        "WiFi",
+        "Hot Water",
+        "Kettle"
       ],
-      "description": "Clean contemporary rooms positioned conveniently for Madhabpur Lake trips."
+      "description": "Wake up to misty mornings over rolling tea estates, breathe in fresh forest air, and unwind in a thoughtfully designed eco-villa that blends rustic charm with modern amenities. Nestled within the lush greenery of Sreemangal's tea country, the Brishti Bilash Villa is a serene escape where nature meets comfort. Named after the joy of monsoon rain, this spacious villa at Bonsai Eco Village is designed for couples, families and groups seeking a soulful retreat in the heart of Sylhet's tea garden belt.",
+      "roomName": "Brishti Bilash"
     },
     {
       "id": "rainforest-courtyard-inn",
@@ -287,5 +289,5 @@
     }
   ],
   "bookings": [],
-  "updatedAt": 1798531874846
+  "updatedAt": 1798532138712
 }
