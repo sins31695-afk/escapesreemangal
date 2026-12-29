@@ -53,7 +53,7 @@
     {
       "id": "surma-veranda-bungalow",
       "name": "Bonsaie Eco Village",
-      "area": "Jerin Road, Dilbornagar Bridge, Sreemangal, Bangladesh",
+      "area": "Jerin Road, Dilbornagar Bridge, Sreemangal",
       "nightlyRate": 9450,
       "maxGuests": 2,
       "available": true,
@@ -285,5 +285,5 @@
     }
   ],
   "bookings": [],
-  "updatedAt": 1798531546877
+  "updatedAt": 1798531559095
 }
