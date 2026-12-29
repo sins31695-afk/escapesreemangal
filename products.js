@@ -368,101 +368,106 @@ function cloneData(obj) {
 
 /** Shared localStorage data store for both public site and admin panel */
 const EscapeStore = {
+  mergeWithDefaults(parsed) {
+    if (!parsed || typeof parsed !== 'object') return cloneData(DEFAULT_SITE_DATA);
+    const base = cloneData(DEFAULT_SITE_DATA);
+    const defaultResortsById = new Map(base.resorts.map((r) => [r.id, r]));
+    const loadedResorts = Array.isArray(parsed.resorts) ? parsed.resorts : base.resorts;
+    const mergedResorts = loadedResorts.map((r) => {
+      const def = defaultResortsById.get(r.id);
+      const gallery =
+        Array.isArray(r.gallery) && r.gallery.length > 0
+          ? r.gallery
+          : def && Array.isArray(def.gallery)
+          ? def.gallery
+          : r.image
+          ? [r.image]
+          : [];
+      return { ...r, gallery };
+    });
+    return {
+      settings: { ...base.settings, ...(parsed.settings || {}) },
+      resorts: mergedResorts,
+      experiences: {
+        transfer: {
+          ...base.experiences.transfer,
+          ...((parsed.experiences && parsed.experiences.transfer) || {}),
+          options: {
+            pickup: {
+              ...base.experiences.transfer.options.pickup,
+              ...((parsed.experiences &&
+                parsed.experiences.transfer &&
+                parsed.experiences.transfer.options &&
+                parsed.experiences.transfer.options.pickup) ||
+                {})
+            },
+            dropoff: {
+              ...base.experiences.transfer.options.dropoff,
+              ...((parsed.experiences &&
+                parsed.experiences.transfer &&
+                parsed.experiences.transfer.options &&
+                parsed.experiences.transfer.options.dropoff) ||
+                {})
+            },
+            both: {
+              ...base.experiences.transfer.options.both,
+              ...((parsed.experiences &&
+                parsed.experiences.transfer &&
+                parsed.experiences.transfer.options &&
+                parsed.experiences.transfer.options.both) ||
+                {})
+            }
+          }
+        },
+        jeep: {
+          ...base.experiences.jeep,
+          ...((parsed.experiences && parsed.experiences.jeep) || {}),
+          options: {
+            halfDay: {
+              ...base.experiences.jeep.options.halfDay,
+              ...((parsed.experiences &&
+                parsed.experiences.jeep &&
+                parsed.experiences.jeep.options &&
+                parsed.experiences.jeep.options.halfDay) ||
+                {})
+            },
+            fullDay: {
+              ...base.experiences.jeep.options.fullDay,
+              ...((parsed.experiences &&
+                parsed.experiences.jeep &&
+                parsed.experiences.jeep.options &&
+                parsed.experiences.jeep.options.fullDay) ||
+                {})
+            }
+          }
+        },
+        guide: {
+          ...base.experiences.guide,
+          ...((parsed.experiences && parsed.experiences.guide) || {})
+        },
+        manipuriFood: {
+          ...base.experiences.manipuriFood,
+          ...((parsed.experiences && parsed.experiences.manipuriFood) || {})
+        },
+        manipuriShop: {
+          ...base.experiences.manipuriShop,
+          ...((parsed.experiences && parsed.experiences.manipuriShop) || {})
+        }
+      },
+      updates: Array.isArray(parsed.updates) ? parsed.updates : base.updates,
+      faqs: Array.isArray(parsed.faqs) ? parsed.faqs : base.faqs,
+      bookings: Array.isArray(parsed.bookings) ? parsed.bookings : base.bookings,
+      updatedAt: Number(parsed.updatedAt) || 0
+    };
+  },
+
   load() {
     try {
       const raw = localStorage.getItem(ESCAPE_STORE_KEY);
       if (!raw) return cloneData(DEFAULT_SITE_DATA);
       const parsed = JSON.parse(raw);
       // Merge defaults safely so missing keys never break rendering
-      const base = cloneData(DEFAULT_SITE_DATA);
-      const defaultResortsById = new Map(base.resorts.map((r) => [r.id, r]));
-      const loadedResorts = Array.isArray(parsed.resorts) ? parsed.resorts : base.resorts;
-      const mergedResorts = loadedResorts.map((r) => {
-        const def = defaultResortsById.get(r.id);
-        const gallery =
-          Array.isArray(r.gallery) && r.gallery.length > 0
-            ? r.gallery
-            : def && Array.isArray(def.gallery)
-            ? def.gallery
-            : r.image
-            ? [r.image]
-            : [];
-        return { ...r, gallery };
-      });
-      return {
-        settings: { ...base.settings, ...(parsed.settings || {}) },
-        resorts: mergedResorts,
-        experiences: {
-          transfer: {
-            ...base.experiences.transfer,
-            ...((parsed.experiences && parsed.experiences.transfer) || {}),
-            options: {
-              pickup: {
-                ...base.experiences.transfer.options.pickup,
-                ...((parsed.experiences &&
-                  parsed.experiences.transfer &&
-                  parsed.experiences.transfer.options &&
-                  parsed.experiences.transfer.options.pickup) ||
-                  {})
-              },
-              dropoff: {
-                ...base.experiences.transfer.options.dropoff,
-                ...((parsed.experiences &&
-                  parsed.experiences.transfer &&
-                  parsed.experiences.transfer.options &&
-                  parsed.experiences.transfer.options.dropoff) ||
-                  {})
-              },
-              both: {
-                ...base.experiences.transfer.options.both,
-                ...((parsed.experiences &&
-                  parsed.experiences.transfer &&
-                  parsed.experiences.transfer.options &&
-                  parsed.experiences.transfer.options.both) ||
-                  {})
-              }
-            }
-          },
-          jeep: {
-            ...base.experiences.jeep,
-            ...((parsed.experiences && parsed.experiences.jeep) || {}),
-            options: {
-              halfDay: {
-                ...base.experiences.jeep.options.halfDay,
-                ...((parsed.experiences &&
-                  parsed.experiences.jeep &&
-                  parsed.experiences.jeep.options &&
-                  parsed.experiences.jeep.options.halfDay) ||
-                  {})
-              },
-              fullDay: {
-                ...base.experiences.jeep.options.fullDay,
-                ...((parsed.experiences &&
-                  parsed.experiences.jeep &&
-                  parsed.experiences.jeep.options &&
-                  parsed.experiences.jeep.options.fullDay) ||
-                  {})
-              }
-            }
-          },
-          guide: {
-            ...base.experiences.guide,
-            ...((parsed.experiences && parsed.experiences.guide) || {})
-          },
-          manipuriFood: {
-            ...base.experiences.manipuriFood,
-            ...((parsed.experiences && parsed.experiences.manipuriFood) || {})
-          },
-          manipuriShop: {
-            ...base.experiences.manipuriShop,
-            ...((parsed.experiences && parsed.experiences.manipuriShop) || {})
-          }
-        },
-        updates: Array.isArray(parsed.updates) ? parsed.updates : base.updates,
-        faqs: Array.isArray(parsed.faqs) ? parsed.faqs : base.faqs,
-        bookings: Array.isArray(parsed.bookings) ? parsed.bookings : base.bookings,
-        updatedAt: Number(parsed.updatedAt) || 0
-      };
+      return this.mergeWithDefaults(parsed);
     } catch (err) {
       console.warn('EscapeStore load failed, using defaults:', err);
       return cloneData(DEFAULT_SITE_DATA);
@@ -569,9 +574,14 @@ const EscapeStore = {
 
       const mergedBookings = Array.isArray(remote.bookings) ? remote.bookings : local.bookings;
       const merged = { ...remote, bookings: mergedBookings, updatedAt: remoteTime };
-      localStorage.setItem(ESCAPE_STORE_KEY, JSON.stringify(merged));
-      return this.load();
-    } catch {
+      try {
+        localStorage.setItem(ESCAPE_STORE_KEY, JSON.stringify(merged));
+      } catch (storageErr) {
+        console.warn('Could not cache live data.json in localStorage (continuing in memory):', storageErr);
+      }
+      return this.mergeWithDefaults(merged);
+    } catch (err) {
+      console.warn('EscapeStore fetchLiveData failed:', err);
       return this.load();
     }
   },
@@ -625,6 +635,9 @@ const EscapeStore = {
         const meta = await getRes.json();
         sha = meta.sha;
       }
+
+      // Ensure remote updatedAt is always newer than cached copies on other devices
+      state.updatedAt = Date.now();
 
       // Encode UTF-8 JSON safely to base64
       const jsonStr = JSON.stringify(state, null, 2);
