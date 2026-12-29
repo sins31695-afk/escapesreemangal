@@ -125,28 +125,6 @@
       "roomName": "Brishti Bilash"
     },
     {
-      "id": "rainforest-courtyard-inn",
-      "name": "Rainforest Courtyard Inn",
-      "area": "Bhanugach Road",
-      "nightlyRate": 3900,
-      "maxGuests": 3,
-      "available": true,
-      "featured": false,
-      "image": "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1000&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1100&q=80",
-        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1100&q=80",
-        "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1100&q=80"
-      ],
-      "amenities": [
-        "Value Stay",
-        "AC Rooms",
-        "Wi-Fi",
-        "Near Station"
-      ],
-      "description": "Comfortable, minimalist stay with quick access to Sreemangal railway station."
-    },
-    {
       "id": "noakhali-tea-house",
       "name": "Grand Leaf Estate Villas",
       "area": "Sreemangal Outskirts",
@@ -289,5 +267,5 @@
     }
   ],
   "bookings": [],
-  "updatedAt": 1798532138712
+  "updatedAt": 1798532149317
 }
