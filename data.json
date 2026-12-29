@@ -166,7 +166,7 @@
       "subtitle": "Private arrival and departure pickup from Sreemangal station or bus counter.",
       "description": "A reliable local driver meets you directly at the platform or bus stand so you never have to negotiate fares with luggage.",
       "image": "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1000&q=80",
-      "available": false,
+      "available": true,
       "options": {
         "pickup": {
           "label": "Pickup Only",
@@ -213,7 +213,7 @@
       "subtitle": "Experienced Sreemangal host accompanying your jeep tour.",
       "description": "Local storytelling, rainforest trail navigation, best photography timing, and seamless coordination across every stop.",
       "price": 1200,
-      "available": false,
+      "available": true,
       "requiresJeep": true
     },
     "manipuriFood": {
@@ -278,5 +278,5 @@
     }
   ],
   "bookings": [],
-  "updatedAt": 1798529682010
+  "updatedAt": 1798530140848
 }
