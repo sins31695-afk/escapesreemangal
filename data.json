@@ -202,7 +202,7 @@
         "fullDay": {
           "label": "Full-Day Jeep Tour (8–9 hrs)",
           "price": 4500,
-          "available": true,
+          "available": false,
           "note": "Covers tea gardens, Lawachara, Madhabpur Lake, and Hum Hum or Baiyya Beel route."
         }
       }
@@ -278,5 +278,5 @@
     }
   ],
   "bookings": [],
-  "updatedAt": 1798529248748
+  "updatedAt": 1798529674331
 }
