@@ -196,7 +196,7 @@
         "halfDay": {
           "label": "Half-Day Jeep Tour (4–5 hrs)",
           "price": 2800,
-          "available": true,
+          "available": false,
           "note": "Covers 2–3 nearby spots such as tea garden lanes and Lawachara."
         },
         "fullDay": {
@@ -278,5 +278,5 @@
     }
   ],
   "bookings": [],
-  "updatedAt": 1798529240784
+  "updatedAt": 1798529248748
 }
