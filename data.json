@@ -231,7 +231,7 @@
       "subtitle": "Complimentary cultural stop included during your jeep tour.",
       "description": "Visit authentic handloom weavers to explore traditional Manipuri sarees, shawls, and locally crafted textiles with no obligation to buy.",
       "price": 0,
-      "available": false,
+      "available": true,
       "complimentary": true
     }
   },
@@ -278,5 +278,5 @@
     }
   ],
   "bookings": [],
-  "updatedAt": 1798530144915
+  "updatedAt": 1798530146737
 }
