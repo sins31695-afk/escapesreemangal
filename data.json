@@ -223,7 +223,7 @@
       "description": "Freshly prepared local dishes served in a calm village setting—seasonal herbs, aromatic rice, curries, and traditional chutneys.",
       "image": "assets/experience-manipuri-food.jpg",
       "pricePerGuest": 550,
-      "available": true
+      "available": false
     },
     "manipuriShop": {
       "id": "manipuriShop",
@@ -278,5 +278,5 @@
     }
   ],
   "bookings": [],
-  "updatedAt": 1798529674331
+  "updatedAt": 1798529677010
 }
